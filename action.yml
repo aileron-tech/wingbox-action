@@ -8,7 +8,7 @@ branding:
 inputs:
   version:
     description: The wingbox release installed from PyPI, with the parser of every language.
-    default: "0.19.1"
+    default: "0.24.2"
   hops:
     description: How far dependents are followed from each changed file.
     default: "2"
@@ -65,6 +65,24 @@ inputs:
     default: "false"
   ledger:
     description: "Path of a ledger file (absolute, or from the workspace): the run adds its line at the end, one line per run with the verdicts, the SHA-256 of the record and of the manifest of its package, and the SHA-256 of the line before. Where the file is kept between runs is yours to set up. Empty: no line is written."
+    default: ""
+  quality-gate:
+    description: "true: also run `wingbox gate` across all 8 deterministic rule families (35 rules: arch, surfaces, coverage, wiring, risk, test-integrity, security, infra), emit GitHub annotations, and append the tiered Markdown summary with collapsible code-fix examples to the job summary."
+    default: "false"
+  gate-checks:
+    description: "Comma-separated Wingbox Quality Gate families when quality-gate is true (arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, all)."
+    default: "all"
+  gate-block-rules:
+    description: "Comma-separated rule IDs that fail the job when quality-gate is true (for example SEC001,SEC002,SEC003,SEC006,INFRA001,INFRA002,INFRA003,INFRA004,TEST001,TEST002,SURF004,RISK003). Remaining findings render as Advisory."
+    default: ""
+  gate-fail-on:
+    description: "Optional severity floor (error or warning) for wingbox gate when quality-gate is true."
+    default: ""
+  gate-strict:
+    description: "true: pass --strict to wingbox gate when quality-gate is true (fail on any finding)."
+    default: "false"
+  gate-sarif:
+    description: "Optional path to write a SARIF 2.1.0 report when quality-gate is true."
     default: ""
   github-token:
     description: Token for the comment (needs pull-requests write).
@@ -193,6 +211,46 @@ runs:
         WINGBOX_PACKAGE: ${{ inputs.package }}
         WINGBOX_LEDGER: ${{ inputs.ledger }}
         WINGBOX_TOKEN: ${{ inputs.github-token }}
+    - name: Run Wingbox Quality Gate
+      id: quality-gate
+      if: ${{ !cancelled() && inputs.quality-gate == 'true' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        WINGBOX_PYTHON: ${{ steps.python.outputs.python-path }}
+        GATE_CHECKS: ${{ inputs.gate-checks }}
+        GATE_BLOCK_RULES: ${{ inputs.gate-block-rules }}
+        GATE_FAIL_ON: ${{ inputs.gate-fail-on }}
+        GATE_STRICT: ${{ inputs.gate-strict }}
+        GATE_SARIF: ${{ inputs.gate-sarif }}
+        GATE_BASE: ${{ inputs.base }}
+        GITHUB_BASE_REF: ${{ github.base_ref }}
+        GITHUB_BEFORE: ${{ github.event.before }}
+      run: |
+        set -euo pipefail
+        if [ -n "$GATE_BASE" ]; then
+          DIFF_REF="$GATE_BASE"
+        elif [ -n "$GITHUB_BASE_REF" ]; then
+          DIFF_REF="origin/${GITHUB_BASE_REF}"
+        elif [ -n "$GITHUB_BEFORE" ] && [ "$GITHUB_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+          DIFF_REF="$GITHUB_BEFORE"
+        else
+          DIFF_REF="HEAD~1"
+        fi
+        ARGS=(--root . --diff "$DIFF_REF" --checks "$GATE_CHECKS")
+        if [ "$GATE_STRICT" = "true" ]; then ARGS+=(--strict); fi
+        if [ -n "$GATE_FAIL_ON" ]; then ARGS+=(--fail-on "$GATE_FAIL_ON"); fi
+        if [ -n "$GATE_BLOCK_RULES" ]; then ARGS+=(--block-rules "$GATE_BLOCK_RULES"); fi
+        "$WINGBOX_PYTHON" -P -m wingbox build .
+        set +e
+        "$WINGBOX_PYTHON" -P -m wingbox gate "${ARGS[@]}" --format github --no-refresh
+        GATE_RC=$?
+        set -e
+        "$WINGBOX_PYTHON" -P -m wingbox gate "${ARGS[@]}" --format markdown --no-refresh >> "$GITHUB_STEP_SUMMARY" || true
+        if [ -n "$GATE_SARIF" ]; then
+          "$WINGBOX_PYTHON" -P -m wingbox gate "${ARGS[@]}" --format sarif --out "$GATE_SARIF" --no-refresh || true
+        fi
+        exit "$GATE_RC"
     - name: Upload the map
       if: ${{ !cancelled() && inputs.upload-map == 'true' && steps.check.outputs.map != '' }}
       uses: actions/upload-artifact@v4

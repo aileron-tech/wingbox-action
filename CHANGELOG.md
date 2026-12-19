@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 - 2026-12-19
+
+- Default Wingbox release updated to `0.24.2` across GitHub Action (`action.yml`) and GitLab CI templates (`gitlab/`).
+- Added optional Quality Gate mode (`quality-gate: "true"`, `gate-checks`, `gate-block-rules`, `gate-fail-on`, `gate-strict`, `gate-sarif`) running all 8 deterministic Wingbox gate families (35 rules: `ARCH`, `SURF`, `COV`, `INSP`, `RISK`, `TEST`, `SEC001`--`SEC007`, `INFRA001`--`INFRA004`), emitting native GitHub annotations, optional SARIF 2.1.0, and tiered Markdown PR/job summaries with collapsible code-fix examples.
+- Added `gitlab/wingbox-quality-gate.gitlab-ci.yml` template for GitLab Code Quality (`gl-code-quality-report.json`) and tiered Markdown MR reports with collapsible code-fix examples.
+
 ## 1.6.4 - 2026-11-24
 
 ### Changes
