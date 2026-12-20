@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 - 2026-12-20
+
+- Default Wingbox release updated to `0.26.2` across GitHub Action (`action.yml`) and GitLab CI templates (`gitlab/`).
+- Expanded Quality Gate mode (`quality-gate: "true"`) to all 9 deterministic rule families and 42 rules, adding:
+  - `quality` family: `COMP001` (mixed boolean precedence), `COMP002` (cyclomatic complexity / deep nesting), `DUP001` (token-normalized structural duplicates), `DEAD001` (unreferenced dead exports with generic ambient-type awareness).
+  - `risk` additions: `RISK004` (git co-change coupling), `RISK005` (churn hotspots with `--no-renames` partial-clone safety), `RISK006` (polyglot undeclared external dependency imports across prod and test files).
+  - 2-level namespaced `dispatch_roots` (`ctx.fns.<ns>.<fn>`) and zero-LSP `wingbox callers` / `wingbox slice` / `wingbox dead` / `wingbox quality`.
+
 ## 1.7.0 - 2026-12-19
 
 - Default Wingbox release updated to `0.24.2` across GitHub Action (`action.yml`) and GitLab CI templates (`gitlab/`).

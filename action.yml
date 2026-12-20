@@ -8,7 +8,7 @@ branding:
 inputs:
   version:
     description: The wingbox release installed from PyPI, with the parser of every language.
-    default: "0.24.2"
+    default: "0.26.2"
   hops:
     description: How far dependents are followed from each changed file.
     default: "2"
@@ -67,13 +67,13 @@ inputs:
     description: "Path of a ledger file (absolute, or from the workspace): the run adds its line at the end, one line per run with the verdicts, the SHA-256 of the record and of the manifest of its package, and the SHA-256 of the line before. Where the file is kept between runs is yours to set up. Empty: no line is written."
     default: ""
   quality-gate:
-    description: "true: also run `wingbox gate` across all 8 deterministic rule families (35 rules: arch, surfaces, coverage, wiring, risk, test-integrity, security, infra), emit GitHub annotations, and append the tiered Markdown summary with collapsible code-fix examples to the job summary."
+    description: "true: also run `wingbox gate` across all 9 deterministic rule families (42 rules: arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, quality), emit GitHub annotations, and append the tiered Markdown summary with collapsible code-fix examples to the job summary."
     default: "false"
   gate-checks:
-    description: "Comma-separated Wingbox Quality Gate families when quality-gate is true (arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, all)."
+    description: "Comma-separated Wingbox Quality Gate families when quality-gate is true (arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, quality, all)."
     default: "all"
   gate-block-rules:
-    description: "Comma-separated rule IDs that fail the job when quality-gate is true (for example SEC001,SEC002,SEC003,SEC006,INFRA001,INFRA002,INFRA003,INFRA004,TEST001,TEST002,SURF004,RISK003). Remaining findings render as Advisory."
+    description: "Comma-separated rule IDs that fail the job when quality-gate is true (for example SEC001,SEC002,SEC003,SEC006,INFRA001,INFRA002,INFRA003,INFRA004,TEST001,TEST002,SURF004,RISK003,RISK006). Remaining findings render as Advisory."
     default: ""
   gate-fail-on:
     description: "Optional severity floor (error or warning) for wingbox gate when quality-gate is true."
