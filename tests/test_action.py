@@ -39,6 +39,17 @@ class MapInputTest(unittest.TestCase):
         self.assertIn("`upload-map`", readme)
         self.assertIn("`map`", readme)
 
+    def test_the_audit_report_runs_and_uploads_only_when_asked(self) -> None:
+        """/* REQ-ACTION-235: action.yml has `audit` (default false) and `audit-ci-minutes` (default empty), runs `wingbox audit . --out "$AUDIT_OUT"` into runner.temp, uploads `wingbox-audit`, and documents both inputs in README.md. */"""
+        text = (ROOT / "action.yml").read_text(encoding="utf-8")
+        self.assertRegex(text, r'\n  audit:\n    description: [^\n]+\n    default: "false"\n')
+        self.assertRegex(text, r'\n  audit-ci-minutes:\n    description: [^\n]+\n    default: ""\n')
+        self.assertIn("AUDIT_OUT: ${{ runner.temp }}/wingbox-audit", text)
+        self.assertIn("name: wingbox-audit\n", text)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("`audit`", readme)
+        self.assertIn("`audit-ci-minutes`", readme)
+
     def test_the_map_is_copied_out_of_the_hidden_folder(self) -> None:
         """/* REQ-ACTION-021: the map Wingbox built in `.wingbox/map.html` is copied to `wingbox-map/map.html` in the folder given (the runner's temporary folder), outside any hidden folder and outside the checkout; without a map nothing is copied and the path is empty. */"""
         with tempfile.TemporaryDirectory() as tmp:

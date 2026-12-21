@@ -8,7 +8,7 @@ branding:
 inputs:
   version:
     description: The wingbox release installed from PyPI, with the parser of every language.
-    default: "0.26.2"
+    default: "0.29.1"
   hops:
     description: How far dependents are followed from each changed file.
     default: "2"
@@ -67,10 +67,10 @@ inputs:
     description: "Path of a ledger file (absolute, or from the workspace): the run adds its line at the end, one line per run with the verdicts, the SHA-256 of the record and of the manifest of its package, and the SHA-256 of the line before. Where the file is kept between runs is yours to set up. Empty: no line is written."
     default: ""
   quality-gate:
-    description: "true: also run `wingbox gate` across all 9 deterministic rule families (42 rules: arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, quality), emit GitHub annotations, and append the tiered Markdown summary with collapsible code-fix examples to the job summary."
+    description: "true: also run `wingbox gate` across the 9 default deterministic rule families (44 rules incl. PERF001/PERF002: arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, quality) plus opt-in `types`, emit GitHub annotations, and append the tiered Markdown summary with collapsible code-fix examples to the job summary."
     default: "false"
   gate-checks:
-    description: "Comma-separated Wingbox Quality Gate families when quality-gate is true (arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, quality, all)."
+    description: "Comma-separated Wingbox Quality Gate families when quality-gate is true (arch, surfaces, coverage, wiring, risk, test-integrity, security, infra, quality, types, all)."
     default: "all"
   gate-block-rules:
     description: "Comma-separated rule IDs that fail the job when quality-gate is true (for example SEC001,SEC002,SEC003,SEC006,INFRA001,INFRA002,INFRA003,INFRA004,TEST001,TEST002,SURF004,RISK003,RISK006). Remaining findings render as Advisory."
@@ -83,6 +83,12 @@ inputs:
     default: "false"
   gate-sarif:
     description: "Optional path to write a SARIF 2.1.0 report when quality-gate is true."
+    default: ""
+  audit:
+    description: "true: run `wingbox audit . --out <temp>/wingbox-audit` (read-only) and upload index.html, map.html, gate.json, and audit-summary.json as the workflow artifact wingbox-audit."
+    default: "false"
+  audit-ci-minutes:
+    description: "Optional duration of the full test suite in minutes, passed as --ci-minutes when audit is true."
     default: ""
   github-token:
     description: Token for the comment (needs pull-requests write).
@@ -257,6 +263,28 @@ runs:
       with:
         name: wingbox-map
         path: ${{ steps.check.outputs.map }}
+        if-no-files-found: warn
+    - name: Run Wingbox Audit
+      id: audit
+      if: ${{ !cancelled() && inputs.audit == 'true' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        WINGBOX_PYTHON: ${{ steps.python.outputs.python-path }}
+        AUDIT_OUT: ${{ runner.temp }}/wingbox-audit
+        AUDIT_CI_MINUTES: ${{ inputs.audit-ci-minutes }}
+      run: |
+        set -euo pipefail
+        rm -rf "$AUDIT_OUT"
+        ARGS=(audit . --out "$AUDIT_OUT")
+        if [ -n "$AUDIT_CI_MINUTES" ]; then ARGS+=(--ci-minutes "$AUDIT_CI_MINUTES"); fi
+        "$WINGBOX_PYTHON" -P -m wingbox "${ARGS[@]}"
+    - name: Upload the audit report
+      if: ${{ !cancelled() && inputs.audit == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: wingbox-audit
+        path: ${{ runner.temp }}/wingbox-audit
         if-no-files-found: warn
     # A record also when the check did not run (the install failed, or the check ended before it wrote one):
     # a job that hands records over then always has a document. By the Python of the runner when the setup failed.
