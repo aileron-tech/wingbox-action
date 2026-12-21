@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1 - 2026-12-21
+
+### Changes
+
+- Use Wingbox 0.31.0 by default in GitHub Actions and both GitLab CI templates.
+  Existing version overrides still apply.
+
 ## 1.9.0 - 2026-12-21
 
 - Default Wingbox release updated from `0.26.2` to `0.29.1` across GitHub Action (`action.yml`) and GitLab CI templates (`gitlab/`), adding `wingbox audit`, opt-in `types` gate family, `PERF001`/`PERF002`, and actionable Executive Audit Reports (priority risk queue, plain-English rule titles, sample findings, named map, pure-CSS bars).
