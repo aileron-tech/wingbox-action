@@ -49,7 +49,7 @@ the tests gets no comment; the job summary says so in one line.
 
 The action uses [Wingbox](https://github.com/aileron-tech/wingbox), an
 open-source code graph that is built on the runner, and installs
-wingbox 0.26.2 from PyPI.
+wingbox 0.29.1 from PyPI.
 
 ## What the comment looks like
 
@@ -1086,6 +1086,8 @@ conclude, are in [`docs/controls/examples.md`](docs/controls/examples.md).
 | `policy-change` | `fail` with `fail-on: strict`, else `report` | What a change of a file the check is judged by does: `fail` fails the job, `report` names it in the report. See [A change that edits what it is checked by](#a-change-that-edits-what-it-is-checked-by). |
 | `comment` | `true` | Write the report as a comment on the pull request. With `false` the report is only in the job summary. |
 | `upload-map` | `false` | Upload the interactive 3D map Wingbox builds (`.wingbox/map.html`) as the workflow artifact `wingbox-map`. |
+| `audit` | `false` | Run read-only `wingbox audit . --out <temp>/wingbox-audit` and upload `index.html`, `map.html`, `gate.json`, and `audit-summary.json` as the workflow artifact `wingbox-audit`. |
+| `audit-ci-minutes` | empty | Full test-suite duration in minutes passed as `--ci-minutes` when `audit` is `true`. |
 | `paths` | all | Glob patterns of the changed files to report on, one per line; `!pattern` leaves files out. |
 | `python-version` | `3.12` | The Python that runs wingbox (3.11 or newer). |
 | `base` | the base of the pull request | Base commit, for a run outside `pull_request`. |
@@ -1187,7 +1189,7 @@ wingbox:
     WINGBOX_FAIL_ON: "strict"     # none (default), violations, not-checked, strict or existing
     WINGBOX_POLICY_CHANGE: "report"   # fail (default with strict) or report: a change of the baseline, the rules or the pipeline file
     WINGBOX_HOPS: "2"
-    WINGBOX_VERSION: "0.26.2"     # the wingbox release from PyPI
+    WINGBOX_VERSION: "0.29.1"     # the wingbox release from PyPI
     WINGBOX_ACTION_REF: "v1"      # the tag, branch or commit of this repository the scripts come from
     WINGBOX_TEST_SCRIPT: "pytest --junitxml=test-results/junit.xml"   # the tests of this job; they run first and their status is kept
     WINGBOX_TEST_RESULTS: "test-results/*.xml"   # JUnit XML reports of the tests this job ran before the check

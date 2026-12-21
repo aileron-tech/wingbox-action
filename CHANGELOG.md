@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0 - 2026-12-21
+
+- Default Wingbox release updated from `0.26.2` to `0.29.1` across GitHub Action (`action.yml`) and GitLab CI templates (`gitlab/`), adding `wingbox audit`, opt-in `types` gate family, `PERF001`/`PERF002`, and actionable Executive Audit Reports (priority risk queue, plain-English rule titles, sample findings, named map, pure-CSS bars).
+- Added optional `audit` (`false` by default) and `audit-ci-minutes` inputs to run read-only `wingbox audit` and upload the `wingbox-audit` artifact (`index.html`, `map.html`, `gate.json`, `audit-summary.json`).
+- Updated `quality-gate` and `gate-checks` descriptions for `PERF001`/`PERF002` (44 default rules) and opt-in `types`.
+
 ## 1.8.0 - 2026-12-20
 
 - Default Wingbox release updated to `0.26.2` across GitHub Action (`action.yml`) and GitLab CI templates (`gitlab/`).
