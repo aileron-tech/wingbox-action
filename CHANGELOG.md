@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.2 - 2026-12-21
+
+### Changes
+
+- GitHub Actions and both GitLab templates use Wingbox 0.31.1 by default.
+  This version fixes missing TypeScript edges in the graph and architecture checks.
+  Explicit version overrides still apply.
+
 ## 1.9.1 - 2026-12-21
 
 ### Changes

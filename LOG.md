@@ -919,3 +919,8 @@ Ran scripts/bump_version.py 0.31.0 to keep the default version and examples
 in sync across GitHub Actions and the two GitLab jobs. The local Git excludes
 file ignored .wingbox/controls.yaml in test repositories. Disabled that file
 only for the test process and checked the control mapping again.
+
+## 2026-12-21 - Use Wingbox 0.31.1 for CI checks
+
+Updated the default with scripts/bump_version.py so pull request checks
+include the TypeScript resolver and parser fixes from Wingbox 0.31.1.
