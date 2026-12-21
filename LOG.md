@@ -912,3 +912,10 @@ Verification
   dotenv report). GitLab kept serving the old template from a branch address for some minutes: the
   trial pins the include and the scripts to a commit, and the README says how.
 - The report says "merge request" in GitLab; `--root`, `--base`, `--head`, `--out` keys.
+
+## 2026-12-21 - Use Wingbox 0.31.0 in CI
+
+Ran scripts/bump_version.py 0.31.0 to keep the default version and examples
+in sync across GitHub Actions and the two GitLab jobs. The local Git excludes
+file ignored .wingbox/controls.yaml in test repositories. Disabled that file
+only for the test process and checked the control mapping again.
