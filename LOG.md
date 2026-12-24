@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-24 - Set the default Wingbox version to 0.32.0
+
+- Updated both GitLab templates, the GitHub Action and the README with
+  scripts/bump_version.py. The release adds direct TypeScript state facts.
+- The 283 tests passed against the new wheel in a clean Git environment.
+  The 23 cases affected by local settings or generated files also passed
+  separately in the normal environment.
+
 ## 2026-11-24: the default Wingbox release is 0.19.0
 
 What changed
