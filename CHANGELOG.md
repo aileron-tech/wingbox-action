@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.3 - 2026-12-24
+
+### Changes
+
+- GitHub Actions and both GitLab templates use Wingbox 0.32.0 by default.
+  The graph now includes TypeScript field writes and branch dependencies.
+  Explicit version overrides still apply.
+
 ## 1.9.2 - 2026-12-21
 
 ### Changes
