@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.3 - 2026-12-24
+
+### Changes
+
+- GitHub Actions and both GitLab templates use Wingbox 0.31.2 by default.
+  This release corrects C logging locations and TypeScript method calls.
+  The Wingbox package now uses AGPL-3.0-only.
+
 ## 1.9.2 - 2026-12-21
 
 ### Changes

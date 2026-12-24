@@ -924,3 +924,8 @@ only for the test process and checked the control mapping again.
 
 Updated the default with scripts/bump_version.py so pull request checks
 include the TypeScript resolver and parser fixes from Wingbox 0.31.1.
+
+## 2026-12-24 - Check pull requests with Wingbox 0.31.2
+
+Bump the default package across the action and both GitLab templates.
+The version input continues to select the package used for a check.
