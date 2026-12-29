@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.4 - 2026-12-29
+
+### Changes
+
+- GitHub Actions and both GitLab templates use Wingbox 0.33.1 by default.
+  This release preserves Nuxt component names on Windows. Explicit version
+  overrides still apply.
+
 ## 1.9.3 - 2026-12-24
 
 ### Changes

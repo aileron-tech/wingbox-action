@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-29 - Use Wingbox 0.33.1 for CI
+
+- Updated the GitHub Action, both GitLab templates and the README through
+  scripts/bump_version.py after verifying the new release on PyPI.
+- Run the metadata check in a clean checkout. It scans generated files too,
+  including the local HTML code graph when present.
+
 ## 2026-12-24 - Set the default Wingbox version to 0.32.0
 
 - Updated both GitLab templates, the GitHub Action and the README with
