@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.5 - 2026-12-30
+
+### Changes
+
+- GitHub Actions and both GitLab templates use Wingbox 0.33.2 by default.
+  This release indexes names from destructuring and handles compact decimal
+  conditionals. Explicit version overrides still apply.
+
 ## 1.9.4 - 2026-12-29
 
 ### Changes
