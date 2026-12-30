@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-30 - Use Wingbox 0.33.2 for CI
+
+- Updated both GitLab templates, the GitHub Action and the README with
+  scripts/bump_version.py to pick up the JavaScript parser fixes.
+
 ## 2026-12-29 - Use Wingbox 0.33.1 for CI
 
 - Updated the GitHub Action, both GitLab templates and the README through
