@@ -1330,4 +1330,8 @@ only and with no import of another module of this repository.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Wingbox Action is dual-licensed by Aileron Technologies SAS (Aix-en-Provence, France):
+
+- **Open Source (`AGPL-3.0-only`)**: Licensed under the GNU Affero General Public License v3.0 only. See [LICENSE](LICENSE). [NOTICE](NOTICE) preserves the original MIT notice for releases `1.9.5` and earlier.
+- **Commercial License**: Required for proprietary embedding, closed-source distribution, or modified network deployments without AGPL-3.0 Section 13 source disclosure. See [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
+- **Contributions**: External contributions require accepting the Contributor License Agreement in [CLA.md](CLA.md).
